@@ -81,10 +81,10 @@
             padding: 26px 36px 76px;
         }
 
-        /* Subtle Top Dateline Strip */
+        /* Subtle Top Section Nav Strip */
         .eyebrow-strip {
             display: flex;
-            justify-content: space-between;
+            justify-content: flex-end;
             align-items: center;
             padding-bottom: 12px;
             font-size: 0.72rem;
@@ -112,12 +112,7 @@
         .masthead {
             border-top: 2px solid var(--ink);
             border-bottom: 1px solid var(--border);
-            padding: 28px 0 26px;
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            flex-wrap: wrap;
-            gap: 20px 32px;
+            padding: 30px 0 24px;
         }
 
         .masthead-name {
@@ -141,33 +136,26 @@
         .masthead-sub {
             font-size: 1rem;
             color: var(--ink-secondary);
-            margin: 0;
+            margin: 0 0 16px;
             font-weight: 450;
             letter-spacing: -0.005em;
-        }
-
-        .masthead-sub span {
-            color: var(--ink-muted);
-            font-weight: 400;
         }
 
         .masthead-links {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px 22px;
+            gap: 8px 18px;
             font-size: 0.87rem;
             font-weight: 500;
-            padding-bottom: 4px;
         }
 
         .masthead-links a {
-            color: var(--ink);
+            color: var(--ink-secondary);
             text-decoration: none;
             display: inline-flex;
             align-items: center;
-            gap: 5px;
-            padding-bottom: 3px;
-            border-bottom: 1.5px solid var(--border-strong);
+            gap: 6px;
+            padding: 3px 0;
         }
 
         .masthead-links a svg {
@@ -179,7 +167,6 @@
 
         .masthead-links a:hover {
             color: var(--accent);
-            border-bottom-color: var(--accent);
         }
 
         .masthead-links a:hover svg {
@@ -859,7 +846,6 @@
 
 <div class="wrap">
     <div class="eyebrow-strip">
-        <span>University of Washington &middot; Seattle, WA</span>
         <nav class="eyebrow-nav" aria-label="Page sections">
             <a href="#about">About</a>
             <a href="#news">News</a>
@@ -869,10 +855,8 @@
     </div>
 
     <header class="masthead">
-        <div>
-            <h1 class="masthead-name">Yuanhao <span class="nick">&ldquo;Harry&rdquo;</span> Wang</h1>
-            <p class="masthead-sub">PhD Student in Computer Science <span>&middot; Paul G. Allen School, University of Washington</span></p>
-        </div>
+        <h1 class="masthead-name">Yuanhao <span class="nick">&ldquo;Harry&rdquo;</span> Wang</h1>
+        <p class="masthead-sub">PhD Student in Computer Science, University of Washington</p>
         <nav class="masthead-links" aria-label="Contact links">
             <a href="mailto:yuanhao4@cs.washington.edu">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>

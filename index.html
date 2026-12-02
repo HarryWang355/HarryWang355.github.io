@@ -3,616 +3,1294 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Personal website of Yuanhao 'Harry' Wang, PhD Student at the University of Washington.">
+    <meta name="description" content="Personal website of Yuanhao 'Harry' Wang, PhD Student in Computer Science at the University of Washington.">
     <title>Yuanhao "Harry" Wang</title>
-    
+
+    <link rel="icon" type="image/png" href="assets/img/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"></noscript>
-    <link rel="preload" as="image" href="assets/img/avatar-280.webp">
+    <link rel="preload" as="image" href="assets/img/avatar-280.webp" fetchpriority="high">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
 
     <style>
-        /* Light Mode Variables (Default) */
         :root {
-            --text-main: #24292e;
-            --text-muted: #586069;
-            --bg-main: #ffffff;
-            --bg-secondary: #f6f8fa;
-            --link-color: #0366d6;
-            --link-hover: #005cc5;
-            --accent: #e74d3c;
-            --accent-transparent: rgba(231, 77, 60, 0.2);
-            --border: #eaecef;
-            --shadow-light: rgba(0, 0, 0, 0.05);
-            --shadow-hover: rgba(0, 0, 0, 0.12);
+            --bg: #FAF9F5;
+            --linen: #F2F0E8;
+            --linen-hover: #ECE9DF;
+            --ink: #191816;
+            --ink-secondary: #48453F;
+            --ink-muted: #7B766D;
+            --border: #E4E1D7;
+            --border-strong: #CEC9BC;
+            --accent: #B85635;
+            --accent-bright: #D97757;
+            --accent-hover: #943E20;
+            --accent-soft: #F7EAE3;
+            --honor-text: #9C3E21;
+            --honor-bg: #F9E7DF;
+            --serif: "Newsreader", Georgia, "Times New Roman", serif;
+            --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
         }
 
-        /* Dark Mode Variables */
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --text-main: #c9d1d9;
-                --text-muted: #8b949e;
-                --bg-main: #0d1117;
-                --bg-secondary: #161b22;
-                --link-color: #58a6ff;
-                --link-hover: #79c0ff;
-                --accent: #ff7b72;
-                --accent-transparent: rgba(255, 123, 114, 0.3);
-                --border: #30363d;
-                --shadow-light: rgba(0, 0, 0, 0.2);
-                --shadow-hover: rgba(0, 0, 0, 0.4);
-            }
+        *, *::before, *::after { box-sizing: border-box; }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
         }
 
-        /* --- Micro-Aesthetics --- */
-        
-        /* Custom Text Selection Highlight */
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font-family: var(--sans);
+            font-size: 15.25px;
+            line-height: 1.66;
+        }
+
         ::selection {
-            background: var(--accent-transparent);
-            color: inherit;
+            background: rgba(217, 119, 87, 0.24);
+            color: var(--ink);
         }
 
-        /* Custom Minimalist Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
+        :focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+            border-radius: 3px;
         }
-        ::-webkit-scrollbar-track {
-            background: transparent; 
+
+        a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-decoration-color: rgba(184, 86, 53, 0.30);
+            text-underline-offset: 3px;
+            text-decoration-thickness: 1px;
+            transition: color 0.16s ease, text-decoration-color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
         }
-        ::-webkit-scrollbar-thumb {
-            background: var(--border); 
+
+        a:hover {
+            color: var(--accent-hover);
+            text-decoration-color: var(--accent-hover);
+        }
+
+        .wrap {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 26px 36px 76px;
+        }
+
+        /* Subtle Top Dateline Strip */
+        .eyebrow-strip {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 12px;
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+        }
+
+        .eyebrow-nav {
+            display: flex;
+            gap: 20px;
+        }
+
+        .eyebrow-nav a {
+            color: var(--ink-muted);
+            text-decoration: none;
+        }
+
+        .eyebrow-nav a:hover {
+            color: var(--accent);
+        }
+
+        /* Editorial Print Masthead */
+        .masthead {
+            border-top: 2px solid var(--ink);
+            border-bottom: 1px solid var(--border);
+            padding: 28px 0 26px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 20px 32px;
+        }
+
+        .masthead-name {
+            font-family: var(--serif);
+            font-size: clamp(2.2rem, 3.8vw, 3.05rem);
+            font-weight: 500;
+            letter-spacing: -0.028em;
+            line-height: 1.05;
+            margin: 0 0 9px;
+            color: var(--ink);
+        }
+
+        .masthead-name .nick {
+            font-style: italic;
+            font-weight: 400;
+            color: var(--ink-secondary);
+            letter-spacing: -0.01em;
+            margin-right: 0.12em;
+        }
+
+        .masthead-sub {
+            font-size: 1rem;
+            color: var(--ink-secondary);
+            margin: 0;
+            font-weight: 450;
+            letter-spacing: -0.005em;
+        }
+
+        .masthead-sub span {
+            color: var(--ink-muted);
+            font-weight: 400;
+        }
+
+        .masthead-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 22px;
+            font-size: 0.87rem;
+            font-weight: 500;
+            padding-bottom: 4px;
+        }
+
+        .masthead-links a {
+            color: var(--ink);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding-bottom: 3px;
+            border-bottom: 1.5px solid var(--border-strong);
+        }
+
+        .masthead-links a svg {
+            width: 13.5px;
+            height: 13.5px;
+            color: var(--ink-muted);
+            transition: color 0.16s ease;
+        }
+
+        .masthead-links a:hover {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+        }
+
+        .masthead-links a:hover svg {
+            color: var(--accent);
+        }
+
+        /* Section Headers (Shared Editorial Print Rhythm) */
+        .sec-block {
+            padding-top: 40px;
+            scroll-margin-top: 24px;
+        }
+
+        .sec-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--ink);
+            margin-bottom: 22px;
+        }
+
+        .sec-head h2 {
+            font-family: var(--serif);
+            font-size: 1.72rem;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            margin: 0;
+        }
+
+        .sec-note {
+            font-size: 0.79rem;
+            color: var(--ink-muted);
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Section 1: About (left) + News Sidebar (right), Flush Top & Bottom */
+        .overview-band {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 388px;
+            gap: 36px;
+            padding: 36px 0 8px;
+            align-items: stretch;
+            scroll-margin-top: 24px;
+        }
+
+        .about-inner {
+            display: grid;
+            grid-template-columns: 204px minmax(0, 1fr);
+            gap: 28px;
+            align-items: stretch;
+        }
+
+        .portrait-frame {
+            margin: 0;
+            display: flex;
+        }
+
+        .portrait {
+            width: 204px;
+            height: 100%;
+            min-height: 216px;
+            object-fit: cover;
+            object-position: center 18%;
             border-radius: 10px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: var(--text-muted); 
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 24px rgba(25, 24, 22, 0.06);
+            display: block;
         }
 
-        /* --- Scroll Reveal Animation --- */
-        .reveal {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-            will-change: opacity, transform;
+        .bio-col {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
         }
-        .reveal.active {
+
+        .bio-col p {
+            margin: 0 0 13px;
+            color: var(--ink-secondary);
+            font-size: 0.965rem;
+            line-height: 1.64;
+        }
+
+        .bio-col p:first-child { margin-top: -3px; }
+        .bio-col p:last-child { margin-bottom: -3px; }
+
+        /* Scrollable News Sidebar (exact height match to About column on desktop) */
+        .news-slot {
+            position: relative;
+            min-height: 216px;
+            scroll-margin-top: 24px;
+        }
+
+        .news-card {
+            position: absolute;
+            inset: 0;
+            background: var(--linen);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px 14px 12px 18px;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+        }
+
+        .news-card-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 10px;
+            padding-right: 4px;
+            flex: 0 0 auto;
+        }
+
+        .news-card-head h2 {
+            font-family: var(--serif);
+            font-size: 1.32rem;
+            font-weight: 500;
+            margin: 0;
+            letter-spacing: -0.015em;
+            line-height: 1.15;
+        }
+
+        .news-count {
+            font-size: 0.72rem;
+            color: var(--ink-muted);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .news-scroll-wrap {
+            position: relative;
+            flex: 1 1 auto;
+            min-height: 0;
+            display: flex;
+        }
+
+        .news-scroll-wrap::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 10px;
+            bottom: 0;
+            height: 30px;
+            background: linear-gradient(to bottom, rgba(242, 240, 232, 0), var(--linen) 92%);
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+        }
+
+        .news-scroll-wrap.at-bottom::after {
+            opacity: 0;
+        }
+
+        .news-scroll {
+            flex: 1 1 auto;
+            height: 100%;
+            overflow-y: auto;
+            overscroll-behavior-y: contain;
+            padding-right: 10px;
+            padding-bottom: 14px;
+            scrollbar-width: thin;
+            scrollbar-color: #C9C3B6 transparent;
+            scrollbar-gutter: stable;
+        }
+
+        .news-scroll::-webkit-scrollbar { width: 4px; }
+        .news-scroll::-webkit-scrollbar-track { background: transparent; }
+        .news-scroll::-webkit-scrollbar-thumb { background: #C9C3B6; border-radius: 6px; }
+        .news-scroll::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+        .news-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .news-list li {
+            display: grid;
+            grid-template-columns: 64px 1fr;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(25, 24, 22, 0.075);
+            font-size: 0.855rem;
+            line-height: 1.48;
+            align-items: baseline;
+        }
+
+        .news-list li:first-child { padding-top: 2px; }
+        .news-list li:last-child { border-bottom: none; padding-bottom: 4px; }
+
+        .n-date {
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: var(--accent);
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+
+        .n-text { color: var(--ink-secondary); min-width: 0; }
+
+        .tag {
+            display: inline-block;
+            vertical-align: 0.08em;
+            margin-right: 5px;
+            padding: 1px 6px;
+            border-radius: 4px;
+            font-family: var(--sans);
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            line-height: 1.45;
+        }
+
+        .tag-paper { background: #F4E2D9; color: #9C3E21; }
+        .tag-award { background: #F2E5C6; color: #7A5012; }
+        .tag-uw { background: #E7E0F0; color: #4E3773; }
+        .tag-cmu { background: #EFE0DF; color: #7A3434; }
+        .tag-google { background: #DDEBE2; color: #27593B; }
+        .tag-service { background: #E5E2D9; color: #57524A; }
+        .tag-talk { background: #DCEAEB; color: #26545D; }
+
+        /* Section 3: Dedicated Experience Section */
+        .exp-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .exp-row {
+            display: grid;
+            grid-template-columns: 44px minmax(0, 1fr) auto;
+            gap: 18px;
+            align-items: center;
+            padding: 4px 0;
+        }
+
+        .exp-logo {
+            width: 44px;
+            height: 44px;
+            border-radius: 9px;
+            background: #FFFFFF;
+            border: 1px solid var(--border);
+            padding: 8px;
+        }
+
+        .exp-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .exp-content { min-width: 0; }
+
+        .exp-title {
+            font-family: var(--serif);
+            font-size: 1.22rem;
+            font-weight: 500;
+            color: var(--ink);
+            line-height: 1.25;
+        }
+
+        .exp-role {
+            font-size: 0.94rem;
+            font-weight: 500;
+            color: var(--ink-secondary);
+            margin-top: 2px;
+        }
+
+        .exp-sub {
+            font-size: 0.87rem;
+            color: var(--ink-muted);
+            margin-top: 2px;
+        }
+
+        .exp-date {
+            font-size: 0.84rem;
+            font-weight: 500;
+            color: var(--ink-muted);
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+            align-self: start;
+            padding-top: 3px;
+        }
+
+        /* Section 4: Publications Index */
+        .pub-index {
+            padding-top: 44px;
+            scroll-margin-top: 24px;
+        }
+
+        .pub-index-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--ink);
+        }
+
+        .pub-index-head h2 {
+            font-family: var(--serif);
+            font-size: 1.72rem;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            margin: 0;
+        }
+
+        .pub-index-note {
+            font-size: 0.79rem;
+            color: var(--ink-muted);
+        }
+
+        .index-row {
+            display: grid;
+            grid-template-columns: 44px minmax(0, 1fr) 320px;
+            gap: 32px;
+            align-items: center;
+            padding: 30px 0;
+            border-bottom: 1px solid var(--border);
+            transition: border-color 0.2s ease;
+        }
+
+        .index-row:last-child { border-bottom: none; }
+
+        .index-num {
+            font-family: var(--serif);
+            font-style: italic;
+            font-size: 1.2rem;
+            color: var(--ink-muted);
+            align-self: start;
+            padding-top: 4px;
+            font-variant-numeric: tabular-nums;
+            transition: color 0.18s ease;
+        }
+
+        .index-row:hover .index-num {
+            color: var(--accent);
+        }
+
+        .pub-venue-line {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-bottom: 8px;
+        }
+
+        .venue-text {
+            font-size: 0.74rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+        }
+
+        .pub-award {
+            font-size: 0.73rem;
+            font-weight: 600;
+            color: var(--honor-text);
+            background: var(--honor-bg);
+            padding: 2px 8px;
+            border-radius: 4px;
+            letter-spacing: 0;
+        }
+
+        .pub-title {
+            font-family: var(--serif);
+            font-size: 1.36rem;
+            font-weight: 500;
+            line-height: 1.28;
+            letter-spacing: -0.012em;
+            color: var(--ink);
+            margin: 0 0 9px;
+        }
+
+        .pub-authors {
+            font-size: 0.91rem;
+            line-height: 1.56;
+            color: var(--ink-secondary);
+            margin: 0 0 15px;
+        }
+
+        .pub-authors strong {
+            color: var(--ink);
+            font-weight: 600;
+        }
+
+        .pub-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .pub-links a,
+        .pub-links button {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-family: var(--sans);
+            font-size: 0.79rem;
+            font-weight: 500;
+            color: var(--ink-secondary);
+            text-decoration: none;
+            background: transparent;
+            border: 1px solid var(--border-strong);
+            padding: 4px 11px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.16s ease;
+        }
+
+        .pub-links a svg,
+        .pub-links button svg {
+            width: 12.5px;
+            height: 12.5px;
+            color: var(--ink-muted);
+            transition: color 0.16s ease;
+        }
+
+        .pub-links a:hover,
+        .pub-links button:hover,
+        .pub-links button.active {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-soft);
+        }
+
+        .pub-links a:hover svg,
+        .pub-links button:hover svg,
+        .pub-links button.active svg {
+            color: var(--accent);
+        }
+
+        .pub-fig {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            background: transparent;
+            border: 0;
+            padding: 4px;
+            cursor: zoom-in;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-radius: 6px;
+        }
+
+        .pub-fig img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            mix-blend-mode: multiply;
+            transition: transform 0.28s cubic-bezier(0.2, 0.65, 0.3, 1);
+        }
+
+        .pub-fig:hover img {
+            transform: scale(1.03);
+        }
+
+        .fig-zoom {
+            position: absolute;
+            right: 6px;
+            bottom: 6px;
+            width: 26px;
+            height: 26px;
+            border-radius: 5px;
+            background: rgba(250, 249, 245, 0.92);
+            border: 1px solid var(--border);
+            color: var(--accent);
+            display: grid;
+            place-items: center;
+            opacity: 0;
+            transform: translateY(2px);
+            transition: opacity 0.16s ease, transform 0.16s ease;
+            pointer-events: none;
+        }
+
+        .pub-fig:hover .fig-zoom {
             opacity: 1;
             transform: translateY(0);
         }
 
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-            color: var(--text-main);
-            background-color: var(--bg-main);
-            line-height: 1.6;
-            max-width: 850px;
-            margin: 0 auto;
-            padding: 40px 20px;
-            transition: background-color 0.3s ease, color 0.3s ease;
-        }
-
-        a {
-            color: var(--link-color);
-            text-decoration: none;
-            transition: color 0.2s ease;
-        }
-
-        a:hover {
-            text-decoration: underline;
-            color: var(--link-hover);
-        }
-
-        h1, h2, h3 {
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 8px;
-            margin-top: 40px;
-            font-weight: 600;
-        }
-
-        /* Header & Avatar Layout */
-        header {
-            display: flex;
-            align-items: center;
-            gap: 30px;
-            margin-top: 20px;
-            margin-bottom: 40px;
-        }
-
-        .avatar {
-            width: 140px;
-            height: 140px;
-            border-radius: 50%;
-            object-fit: cover;
+        .bib-box {
+            display: none;
+            margin-top: 13px;
+            background: var(--linen);
             border: 1px solid var(--border);
-            flex-shrink: 0;
-            box-shadow: 0 4px 12px var(--shadow-light);
-            transition: transform 0.3s ease;
-        }
-
-        .avatar:hover {
-            transform: scale(1.02);
-        }
-
-        .header-text {
-            flex: 1;
-        }
-
-        h1 {
-            border-bottom: none;
-            margin-top: 0;
-            font-size: 2.5em;
-            margin-bottom: 5px;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-        }
-
-        .subtitle {
-            font-size: 1.2em;
-            color: var(--text-muted);
-            margin-bottom: 15px;
-        }
-
-        .links-bar a {
-            margin-right: 15px;
-            font-weight: 500;
-        }
-
-        /* Scrollable News Section */
-        .news-box {
-            max-height: 220px;
-            overflow-y: auto;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 15px 20px;
-            background-color: var(--bg-secondary);
-            scrollbar-width: thin;
-            scrollbar-color: var(--border) transparent;
-        }
-
-        .news-list {
-            list-style-type: none;
-            padding-left: 0;
-            margin: 0;
-        }
-
-        .news-list li {
-            margin-bottom: 12px;
-            font-size: 0.95em;
-        }
-
-        .news-list li:last-child {
-            margin-bottom: 0;
-        }
-
-        .news-date {
-            font-weight: 600;
-            margin-right: 8px;
-            color: var(--text-main);
-        }
-
-        /* Experience Layout */
-        .experience {
-            display: flex;
-            margin-bottom: 25px;
-            align-items: flex-start;
-        }
-
-        .exp-logo {
-            flex: 0 0 50px;
-            margin-right: 20px;
-            margin-top: 2px;
-        }
-
-        .exp-logo img {
-            width: 50px;
-            height: 50px;
-            object-fit: contain;
-            border-radius: 8px;
-            border: 1px solid var(--border);
-            padding: 8px;
-            background: #ffffff;
-            box-sizing: border-box;
-            box-shadow: 0 2px 6px var(--shadow-light);
-        }
-
-        .exp-info {
-            flex: 1;
-        }
-
-        .exp-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            margin-bottom: 2px;
-        }
-
-        .exp-company {
-            font-weight: 600;
-            font-size: 1.15em;
-            color: var(--text-main);
-            line-height: 1.2;
-        }
-
-        .exp-date {
-            font-size: 0.95em;
-            color: var(--text-muted);
-            text-align: right;
-            white-space: nowrap;
-            margin-left: 15px;
-        }
-
-        .exp-title {
-            font-weight: 500;
-            font-size: 1.05em;
-            margin-bottom: 4px;
-        }
-
-        .exp-meta {
-            font-size: 0.95em;
-            color: var(--text-muted);
-            line-height: 1.5;
-        }
-
-        /* Publications Layout */
-        .publication {
-            display: flex;
-            margin-bottom: 35px;
-            align-items: center;
-            content-visibility: auto;
-            contain-intrinsic-size: 280px;
-        }
-
-        .pub-image {
-            flex: 0 0 200px;
-            margin-right: 25px;
+            border-radius: 6px;
+            padding: 11px 13px;
             position: relative;
         }
 
-        .pub-image img {
-            width: 100%;
-            height: auto;
-            border-radius: 8px;
-            border: 1px solid var(--border);
-            box-shadow: 0 4px 12px var(--shadow-light);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        .bib-box.open { display: block; }
+
+        .bib-box pre {
+            margin: 0;
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            line-height: 1.5;
+            color: var(--ink-secondary);
+            white-space: pre-wrap;
+            word-break: break-word;
+            padding-right: 54px;
         }
 
-        .publication:hover .pub-image img {
-            transform: translateY(-4px);
-            box-shadow: 0 8px 20px var(--shadow-hover);
-        }
-
-        .pub-badge {
+        .bib-copy {
             position: absolute;
-            top: -10px;
-            right: -10px;
-            background: var(--text-main);
-            color: var(--bg-main);
-            padding: 3px 10px;
-            font-size: 0.75em;
-            border-radius: 12px;
-            font-weight: 600;
-            box-shadow: 0 2px 6px var(--shadow-light);
-            transition: background 0.3s ease, color 0.3s ease;
-        }
-
-        .pub-info {
-            flex: 1;
-        }
-
-        .pub-title {
-            font-weight: 600;
-            font-size: 1.1em;
-            margin-bottom: 6px;
-            line-height: 1.4;
-        }
-
-        .pub-authors {
-            font-size: 0.95em;
-            margin-bottom: 6px;
-        }
-
-        .pub-venue {
-            font-size: 0.95em;
-            color: var(--text-muted);
-            font-style: italic;
-            margin-bottom: 12px;
-        }
-
-        .pub-links a {
-            display: inline-block;
-            border: 1px solid var(--border);
-            padding: 4px 14px;
-            border-radius: 20px;
-            font-size: 0.85em;
+            top: 9px;
+            right: 9px;
+            font-family: var(--sans);
+            font-size: 0.7rem;
             font-weight: 500;
-            margin-right: 8px;
-            margin-bottom: 8px;
-            color: var(--text-main);
-            background: var(--bg-secondary);
-            transition: all 0.2s ease;
+            background: var(--bg);
+            border: 1px solid var(--border-strong);
+            color: var(--ink-secondary);
+            padding: 3px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.15s ease;
         }
 
-        .pub-links a:hover {
-            background: var(--text-main);
-            color: var(--bg-main);
-            text-decoration: none;
-            border-color: var(--text-main);
-        }
-        
-        .pub-links a.coming-soon {
-            pointer-events: none;
-            color: var(--text-muted);
-            opacity: 0.7;
-            background: transparent;
-        }
-
-        .highlight {
+        .bib-copy:hover {
+            border-color: var(--accent);
             color: var(--accent);
-            font-weight: 600;
         }
 
-        /* Footer */
         footer {
-            margin-top: 60px;
-            padding-top: 20px;
+            margin-top: 44px;
+            padding-top: 22px;
             border-top: 1px solid var(--border);
-            text-align: center;
-            font-size: 0.9em;
-            color: var(--text-muted);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 0.84rem;
+            color: var(--ink-muted);
         }
 
-        /* Mobile Responsiveness */
-        @media (max-width: 600px) {
-            header {
-                flex-direction: column;
-                text-align: center;
-                gap: 15px;
+        footer a { color: inherit; text-decoration: none; }
+
+        /* Lightbox */
+        dialog.lb {
+            border: 1px solid var(--border-strong);
+            border-radius: 12px;
+            background: var(--bg);
+            padding: 42px 22px 18px;
+            max-width: min(92vw, 1200px);
+            max-height: 90vh;
+            box-shadow: 0 28px 70px rgba(25, 24, 22, 0.30);
+        }
+
+        dialog.lb[open] {
+            animation: lbIn 0.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+        }
+
+        @keyframes lbIn {
+            from { opacity: 0; transform: scale(0.97); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        dialog.lb::backdrop {
+            background: rgba(25, 24, 22, 0.68);
+            backdrop-filter: blur(3px);
+        }
+
+        .lb-frame {
+            background: #FFFFFF;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px;
+            display: flex;
+            justify-content: center;
+        }
+
+        dialog.lb img {
+            display: block;
+            max-width: 100%;
+            max-height: 68vh;
+            object-fit: contain;
+        }
+
+        .lb-cap {
+            margin-top: 14px;
+            text-align: center;
+            font-family: var(--serif);
+            font-size: 1.02rem;
+            color: var(--ink);
+        }
+
+        .lb-x {
+            position: absolute;
+            top: 10px;
+            right: 12px;
+            width: 30px;
+            height: 30px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: var(--linen);
+            color: var(--ink);
+            font-size: 20px;
+            line-height: 1;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+        }
+
+        .lb-x:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-soft);
+        }
+
+        /* Responsive */
+        @media (max-width: 980px) {
+            .overview-band {
+                grid-template-columns: 1fr;
+                gap: 28px;
             }
-            .publication {
-                flex-direction: column;
-                align-items: flex-start;
+            .news-slot {
+                min-height: 0;
             }
-            .pub-image {
-                margin-bottom: 15px;
-                width: 100%;
-                max-width: 300px;
+            .news-card {
+                position: static;
+                height: auto;
             }
-            .experience {
-                flex-direction: column;
+            .news-scroll {
+                height: auto;
+                max-height: 230px;
             }
-            .exp-logo {
-                margin-bottom: 15px;
+            .index-row {
+                grid-template-columns: 36px minmax(0, 1fr) 256px;
+                gap: 22px;
             }
-            .exp-header {
-                flex-direction: column;
-                align-items: flex-start;
+        }
+
+        @media (max-width: 740px) {
+            .wrap { padding: 18px 20px 52px; }
+            .eyebrow-nav { display: none; }
+            .masthead { padding: 20px 0 18px; }
+            .overview-band { padding: 26px 0 4px; }
+            .about-inner {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .portrait {
+                width: 140px;
+                height: 160px;
+                min-height: 0;
+            }
+            .bio-col p:first-child { margin-top: 0; }
+            .bio-col p:last-child { margin-bottom: 0; }
+            .news-card { padding: 16px 14px 12px 16px; }
+            .exp-row {
+                grid-template-columns: 40px minmax(0, 1fr);
+                gap: 14px;
             }
             .exp-date {
-                text-align: left;
-                margin-left: 0;
-                margin-bottom: 4px;
+                grid-column: 2;
+                padding-top: 0;
             }
+            .index-row {
+                grid-template-columns: 1fr;
+                gap: 16px;
+                padding: 24px 0;
+            }
+            .index-num { display: none; }
+            .pub-fig { order: -1; }
+            .fig-zoom { opacity: 0.9; }
         }
     </style>
 </head>
 <body>
 
-    <header class="reveal">
-        <img src="assets/img/avatar-280.webp" alt="Yuanhao Wang" class="avatar" width="140" height="140" decoding="async" fetchpriority="high">
-        <div class="header-text">
-            <h1>Yuanhao "Harry" Wang</h1>
-            <div class="subtitle">PhD Student, University of Washington</div>
-            <div class="links-bar">
-                <a href="mailto:yuanhao4@cs.washington.edu">Email</a>
-                <a href="assets/files/Yuanhao_Wang.pdf" target="_blank">CV</a>
-                <a href="https://scholar.google.com/citations?user=olwz9fgAAAAJ&hl=en" target="_blank">Google Scholar</a>
-                <a href="https://github.com/HarryWang355" target="_blank">GitHub</a>
-                <a href="https://www.linkedin.com/in/yuanhao-harry-wang-5504041a1/" target="_blank">LinkedIn</a>
-            </div>
+<div class="wrap">
+    <div class="eyebrow-strip">
+        <span>University of Washington &middot; Seattle, WA</span>
+        <nav class="eyebrow-nav" aria-label="Page sections">
+            <a href="#about">About</a>
+            <a href="#news">News</a>
+            <a href="#experience">Experience</a>
+            <a href="#publications">Publications</a>
+        </nav>
+    </div>
+
+    <header class="masthead">
+        <div>
+            <h1 class="masthead-name">Yuanhao <span class="nick">&ldquo;Harry&rdquo;</span> Wang</h1>
+            <p class="masthead-sub">PhD Student in Computer Science <span>&middot; Paul G. Allen School, University of Washington</span></p>
         </div>
+        <nav class="masthead-links" aria-label="Contact links">
+            <a href="mailto:yuanhao4@cs.washington.edu">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                Email
+            </a>
+            <a href="assets/files/Yuanhao_Wang.pdf" target="_blank">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+                CV
+            </a>
+            <a href="https://scholar.google.com/citations?user=olwz9fgAAAAJ&hl=en" target="_blank">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                Google Scholar
+            </a>
+            <a href="https://github.com/HarryWang355" target="_blank">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/></svg>
+                GitHub
+            </a>
+            <a href="https://www.linkedin.com/in/yuanhao-harry-wang-5504041a1/" target="_blank">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                LinkedIn
+            </a>
+        </nav>
     </header>
 
-    <section class="reveal">
-        <h2>About Me</h2>
-        <p>I am a PhD student at the Graphics and Imaging Lab (GRAIL) at the University of Washington, co-advised by Prof. <a href="https://www.smseitz.com/">Steve Seitz</a> and Prof. <a href="https://www.irakemelmacher.com/">Ira Kemelmacher-Shlizerman</a>.</p>
-        <p>Previously, I was a master student in the Robotics Institute at Carnegie Mellon University, where I worked in the <a href="http://www.humansensing.cs.cmu.edu/">Human Sensing Lab</a> under the guidance of Prof. <a href="https://www.cs.cmu.edu/~ftorre/publications.html">Fernando De la Torre</a>. I earned my Sc.B. Honors degree in Applied Mathematics – Computer Science from Brown University in 2023, where I was advised by Prof. <a href="https://jamestompkin.com/">James Tompkin</a>.</p>
+    <section id="about" class="overview-band">
+        <div class="about-inner">
+            <figure class="portrait-frame">
+                <img src="assets/img/avatar-280.webp" alt="Yuanhao Wang" class="portrait" width="204" height="240" decoding="async" fetchpriority="high">
+            </figure>
+
+            <div class="bio-col">
+                <p>I am a PhD student at the Graphics and Imaging Lab (GRAIL) at the University of Washington, co-advised by Prof. <a href="https://www.smseitz.com/">Steve Seitz</a> and Prof. <a href="https://www.irakemelmacher.com/">Ira Kemelmacher-Shlizerman</a>.</p>
+                <p>Previously, I was a master student in the Robotics Institute at Carnegie Mellon University, where I worked in the <a href="http://www.humansensing.cs.cmu.edu/">Human Sensing Lab</a> under the guidance of Prof. <a href="https://www.cs.cmu.edu/~ftorre/publications.html">Fernando De la Torre</a>. I earned my Sc.B. Honors degree in Applied Mathematics &ndash; Computer Science from Brown University in 2023, where I was advised by Prof. <a href="https://jamestompkin.com/">James Tompkin</a>.</p>
+            </div>
+        </div>
+
+        <div id="news" class="news-slot">
+            <aside class="news-card">
+                <div class="news-card-head">
+                    <h2>News</h2>
+                    <span class="news-count">2023 &ndash; 2026</span>
+                </div>
+                <div class="news-scroll-wrap" id="newsScrollWrap">
+                    <div class="news-scroll" id="newsScroll" tabindex="0" aria-label="News updates">
+                        <ul class="news-list">
+                            <li><span class="n-date">Jul. 2026</span><span class="n-text"><span class="tag tag-paper">Paper</span><a href="https://humansensinglab.github.io/OmniFabric/" target="_blank">OmniFabric</a> is accepted to SIGGRAPH Asia 2026.</span></li>
+                            <li><span class="n-date">Apr. 2026</span><span class="n-text"><span class="tag tag-paper">Paper</span>Our paper on fit-aware virtual try-on (<a href="https://johannakarras.github.io/FIT/" target="_blank">FIT</a>) is accepted to SIGGRAPH 2026.</span></li>
+                            <li><span class="n-date">Feb. 2026</span><span class="n-text"><span class="tag tag-award">Award</span><a href="https://humansensinglab.github.io/garment-crafter/" target="_blank">GarmentCrafter</a> was selected as an award candidate at <a href="https://3dvconf.github.io/2026/awards/" target="_blank">3DV 2026</a>, featured by <a href="https://www.cmu.edu/xrtc/news/2026/feb/news-article.html" target="_blank">CMU XRTC</a>.</span></li>
+                            <li><span class="n-date">Nov. 2025</span><span class="n-text"><span class="tag tag-paper">Paper</span>Two papers accepted to 3DV 2026: <a href="https://humansensinglab.github.io/garment-crafter/" target="_blank">GarmentCrafter</a> (oral) and <a href="https://willydjhuang.github.io/superhead/" target="_blank">SuperHead</a>.</span></li>
+                            <li><span class="n-date">Sep. 2025</span><span class="n-text"><span class="tag tag-uw">UW</span>Started my PhD at University of Washington!</span></li>
+                            <li><span class="n-date">Jun. 2025</span><span class="n-text"><span class="tag tag-google">Google</span>Started working as a PhD student researcher at Google.</span></li>
+                            <li><span class="n-date">May 2025</span><span class="n-text"><span class="tag tag-cmu">CMU</span>Graduated from Carnegie Mellon University with a Master's degree in robotics.</span></li>
+                            <li><span class="n-date">Sep. 2024</span><span class="n-text"><span class="tag tag-service">Service</span>Selected as a student volunteer at SIGGRAPH Asia 2024.</span></li>
+                            <li><span class="n-date">Jul. 2024</span><span class="n-text"><span class="tag tag-paper">Paper</span><a href="https://humansensinglab.github.io/fabric-diffusion/" target="_blank">FabricDiffusion</a> accepted to SIGGRAPH Asia 2024.</span></li>
+                            <li><span class="n-date">Aug. 2023</span><span class="n-text"><span class="tag tag-cmu">CMU</span>Started my MSR in Robotics Institute at Carnegie Mellon University.</span></li>
+                            <li><span class="n-date">Aug. 2023</span><span class="n-text"><span class="tag tag-talk">Talk</span>Our paper on human-like biases in CNNs was presented at the ACM Symposium on Applied Perception.</span></li>
+                            <li><span class="n-date">May 2023</span><span class="n-text"><span class="tag tag-paper">Paper</span>Our paper on human-like biases in CNNs was accepted to a special issue of ACM TAP 2023.</span></li>
+                            <li><span class="n-date">May 2023</span><span class="n-text"><span class="tag tag-award">Award</span>Graduated from Brown University with Honors; won 2023 Brown CS Senior Prizes.</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </aside>
+        </div>
     </section>
 
-    <section class="reveal">
-        <h2>News</h2>
-        <div class="news-box">
-            <ul class="news-list">
-                <li><span class="news-date">[Apr. 2026]</span> Our paper on fit-aware virtual try-on (<a href="https://johannakarras.github.io/FIT/">FIT</a>) is accepted to SIGGRAPH 2026.</li>
-                <li><span class="news-date">[Nov. 2025]</span> Two papers accepted to 3DV 2026: <a href="https://humansensinglab.github.io/garment-crafter/">GarmentCrafter</a> (oral) and <a href="https://willydjhuang.github.io/superhead/">SuperHead</a>.</li>
-                <li><span class="news-date">[Sep. 2025]</span> Started my PhD at University of Washington!</li>
-                <li><span class="news-date">[Jun. 2025]</span> Started working as a PhD student researcher at Google.</li>
-                <li><span class="news-date">[May. 2025]</span> Graduated from Carnegie Mellon University with a Master's degree in robotics.</li>
-                <li><span class="news-date">[Sep. 2024]</span> Selected as the student volunteer at SIGGRAPH Asia 2024.</li>
-                <li><span class="news-date">[Jul. 2024]</span> FabricDiffusion on high-fidelity texture transfer for garment generation accepted to SIGGRAPH Asia 2024.</li>
-                <li><span class="news-date">[Aug. 2023]</span> Started my MSR in Robotics Institute at Carnegie Mellon University.</li>
-                <li><span class="news-date">[Aug. 2023]</span> Our paper about the human-like biases in CNNs was presented at the ACM Symposium on Applied Perception.</li>
-                <li><span class="news-date">[May. 2023]</span> Our paper about the human-like biases in CNNs was accepted to a special issue of ACM Transactions on Applied Perception (TAP) 2023.</li>
-                <li><span class="news-date">[May. 2023]</span> Graduated from Brown University with a B.S Honors degree in Applied Math - Computer Science; won 2023 Brown CS Senior Prizes.</li>
-            </ul>
+    <section id="experience" class="sec-block">
+        <div class="sec-head">
+            <h2>Experience</h2>
         </div>
-    </section>
-
-    <section class="reveal">
-        <h2>Experience</h2>
-        <div class="experience">
-            <div class="exp-logo">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google Logo" loading="lazy" decoding="async" width="50" height="50" referrerpolicy="no-referrer">
-            </div>
-            <div class="exp-info">
-                <div class="exp-header">
-                    <div class="exp-company">Google Research</div>
-                    <div class="exp-date">June 2025 &ndash; Dec. 2026</div>
+        <div class="exp-list">
+            <div class="exp-row">
+                <div class="exp-logo">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google Logo" referrerpolicy="no-referrer" width="28" height="28">
                 </div>
-                <div class="exp-title">Student Researcher</div>
-                <div class="exp-meta">Team: Apparel ML <br> Mentor: Ira Kemelmacher-Shlizerman</div>
+                <div class="exp-content">
+                    <div class="exp-title">Google Research</div>
+                    <div class="exp-role">Student Researcher</div>
+                    <div class="exp-sub">Team: Apparel ML &middot; Mentor: Ira Kemelmacher-Shlizerman</div>
+                </div>
+                <div class="exp-date">June 2025 &ndash; Dec. 2026</div>
             </div>
         </div>
     </section>
 
-    <section>
-        <h2 class="reveal">Publications</h2>
-
-        <div class="publication reveal">
-            <div class="pub-image">
-                <img src="assets/img/omnifabric-600.webp" alt="OmniFabric: Coherent UV Space Texture Synthesis teaser" loading="lazy" decoding="async" fetchpriority="low" width="1972" height="1393">
-                <span class="pub-badge">SIGGRAPH Asia 2026</span>
-            </div>
-            <div class="pub-info">
-                <div class="pub-title">OmniFabric: Coherent UV Space Texture Synthesis for 3D Garment Reconstruction</div>
-                <div class="pub-authors">Ding-Jiun Huang, <strong>Yuanhao Wang</strong>, Cheng Zhang, Hugo Bertiche, Alexandru-Eugen Ichim, Thabo Beeler, Fernando De la Torre</div>
-                <div class="pub-venue">SIGGRAPH Asia, 2026</div>
-                <div class="pub-links">
-                    <a href="https://humansensinglab.github.io/OmniFabric/">Project</a>
-                    <a href="https://arxiv.org/abs/2609.30234">Paper</a>
-                    <a href="https://github.com/humansensinglab/OmniFabric">Code</a>
-                </div>
-            </div>
+    <section id="publications" class="pub-index">
+        <div class="pub-index-head">
+            <h2>Publications</h2>
+            <span class="pub-index-note">* equal contribution &middot; click any figure to enlarge</span>
         </div>
 
-        <div class="publication reveal">
-            <div class="pub-image">
-                <img src="assets/img/fit-vto-600.webp" alt="FIT: Fit-Aware Virtual Try-On teaser" loading="lazy" decoding="async" fetchpriority="low" width="2500" height="1219">
-                <span class="pub-badge">SIGGRAPH 2026</span>
-            </div>
-            <div class="pub-info">
-                <div class="pub-title">FIT: A Large-Scale Dataset for Fit-Aware Virtual Try-On</div>
-                <div class="pub-authors"><strong>Yuanhao Wang*</strong>, Johanna Karras*, Yingwei Li, Ira Kemelmacher-Shlizerman</div>
-                <div class="pub-venue">SIGGRAPH, 2026</div>
-                <div class="pub-links">
-                    <a href="https://johannakarras.github.io/FIT/">Project</a>
-                    <a href="https://dl.acm.org/doi/10.1145/3799902.3811168">Paper</a>
-                    <a href="https://github.com/HarryWang355/FIT-VTO">Code</a>
-                    <a href="https://huggingface.co/datasets/Yuanhao-Harry-Wang/fitvto-100k">Dataset</a>
+        <article class="index-row">
+            <div class="index-num">01</div>
+            <div>
+                <div class="pub-venue-line">
+                    <span class="venue-text">SIGGRAPH Asia 2026</span>
                 </div>
-            </div>
-        </div>
-
-        <div class="publication reveal">
-            <div class="pub-image">
-                <img src="assets/img/garment-crafter-600.webp" alt="GarmentCrafter teaser" loading="lazy" decoding="async" fetchpriority="low" width="2277" height="1224">
-                <span class="pub-badge">3DV 2026</span>
-            </div>
-            <div class="pub-info">
-                <div class="pub-title">GarmentCrafter: Progressive Novel View Synthesis for Single-View 3D Garment Reconstruction and Editing</div>
-                <div class="pub-authors"><strong>Yuanhao Wang</strong>, Cheng Zhang, Goncalo Frazao, Jinlong Yang, Alexandru-Eugen Ichim, Thabo Beeler, Fernando De la Torre</div>
-                <div class="pub-venue">3DV 2026 <span class="highlight">(Oral, Best Paper Candidate)</span></div>
+                <h3 class="pub-title">OmniFabric: Coherent UV Space Texture Synthesis for 3D Garment Reconstruction</h3>
+                <p class="pub-authors">Ding-Jiun Huang, <strong>Yuanhao Wang</strong>, Cheng Zhang, Hugo Bertiche, Alexandru-Eugen Ichim, Thabo Beeler, Fernando De la Torre</p>
                 <div class="pub-links">
-                    <a href="https://humansensinglab.github.io/garment-crafter/">Project</a>
-                    <a href="https://arxiv.org/pdf/2503.08678">Paper</a>
-                    <a href="https://github.com/humansensinglab/garment-crafter">Code</a>
-                    <a href="https://www.youtube.com/watch?v=ZfRqU_sf2Ko&t=14s">Video</a>
+                    <a href="https://humansensinglab.github.io/OmniFabric/" target="_blank">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                        Project
+                    </a>
+                    <a href="https://arxiv.org/abs/2609.30234" target="_blank">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+                        Paper
+                    </a>
+                    <a href="https://github.com/humansensinglab/OmniFabric" target="_blank">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                        Code
+                    </a>
+                    <button type="button" class="bib-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>
+                        BibTeX
+                    </button>
                 </div>
+                <div class="bib-box"><button type="button" class="bib-copy">Copy</button><pre>@inproceedings{huang2026omnifabric,
+  title     = {OmniFabric: Coherent UV Space Texture Synthesis for 3D Garment Reconstruction},
+  author    = {Huang, Ding-Jiun and Wang, Yuanhao and Zhang, Cheng and Bertiche, Hugo and Ichim, Alexandru-Eugen and Beeler, Thabo and De la Torre, Fernando},
+  booktitle = {SIGGRAPH Asia},
+  year      = {2026}
+}</pre></div>
             </div>
-        </div>
+            <button type="button" class="pub-fig" data-full="assets/img/omnifabric.jpg" data-cap="OmniFabric: Coherent UV Space Texture Synthesis for 3D Garment Reconstruction">
+                <img src="assets/img/omnifabric-600.webp" alt="OmniFabric teaser" loading="lazy" decoding="async" width="1972" height="1393">
+                <span class="fig-zoom" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg></span>
+            </button>
+        </article>
 
-        <div class="publication reveal">
-            <div class="pub-image">
-                <img src="assets/img/superhead-thumbnail-600.webp" alt="SuperHead teaser" loading="lazy" decoding="async" fetchpriority="low" width="2414" height="1770">
-                <span class="pub-badge">3DV 2026</span>
-            </div>
-            <div class="pub-info">
-                <div class="pub-title">From Blurry to Believable: Enhancing Low-quality Talking Heads with 3D Generative Priors</div>
-                <div class="pub-authors">Ding-Jiun Huang, <strong>Yuanhao Wang</strong>, Shao-Ji Yuan, Albert Mosella-Montoro, Francisco Vicente Carrasco, Cheng Zhang, Fernando de la Torre</div>
-                <div class="pub-venue">3DV 2026</div>
+        <article class="index-row">
+            <div class="index-num">02</div>
+            <div>
+                <div class="pub-venue-line">
+                    <span class="venue-text">SIGGRAPH 2026</span>
+                </div>
+                <h3 class="pub-title">FIT: A Large-Scale Dataset for Fit-Aware Virtual Try-On</h3>
+                <p class="pub-authors"><strong>Yuanhao Wang*</strong>, Johanna Karras*, Yingwei Li, Ira Kemelmacher-Shlizerman</p>
                 <div class="pub-links">
-                    <a href="https://willydjhuang.github.io/superhead/">Project</a>
-                    <a href="https://willydjhuang.github.io/superhead/resources/superhead_main_website.pdf">Paper</a>
-                    <a href="https://willydjhuang.github.io/superhead/">Code</a>
+                    <a href="https://johannakarras.github.io/FIT/" target="_blank">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                        Project
+                    </a>
+                    <a href="https://dl.acm.org/doi/10.1145/3799902.3811168" target="_blank">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+                        Paper
+                    </a>
+                    <a href="https://github.com/HarryWang355/FIT-VTO" target="_blank">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                        Code
+                    </a>
+                    <a href="https://huggingface.co/datasets/Yuanhao-Harry-Wang/fitvto-100k" target="_blank">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
+                        Dataset
+                    </a>
+                    <button type="button" class="bib-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>
+                        BibTeX
+                    </button>
                 </div>
+                <div class="bib-box"><button type="button" class="bib-copy">Copy</button><pre>@inproceedings{wang2026fit,
+  title     = {FIT: A Large-Scale Dataset for Fit-Aware Virtual Try-On},
+  author    = {Wang, Yuanhao and Karras, Johanna and Li, Yingwei and Kemelmacher-Shlizerman, Ira},
+  booktitle = {ACM SIGGRAPH},
+  year      = {2026}
+}</pre></div>
             </div>
-        </div>
+            <button type="button" class="pub-fig" data-full="assets/img/fit-vto.jpg" data-cap="FIT: A Large-Scale Dataset for Fit-Aware Virtual Try-On">
+                <img src="assets/img/fit-vto-600.webp" alt="FIT teaser" loading="lazy" decoding="async" width="2500" height="1219">
+                <span class="fig-zoom" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg></span>
+            </button>
+        </article>
 
-        <div class="publication reveal">
-            <div class="pub-image">
-                <img src="assets/img/fabric-diffusion-600.webp" alt="FabricDiffusion teaser" loading="lazy" decoding="async" fetchpriority="low" width="640" height="365">
-                <span class="pub-badge">SIGGRAPH Asia</span>
-            </div>
-            <div class="pub-info">
-                <div class="pub-title">FabricDiffusion: High-Fidelity Texture Transfer for 3D Garments Generation from In-The-Wild Images</div>
-                <div class="pub-authors">Cheng Zhang*, <strong>Yuanhao Wang*</strong>, Francisco Vicente, Chenglei Wu, Jinlong Yang, Thabo Beeler, Fernando De la Torre</div>
-                <div class="pub-venue">ACM SIGGRAPH Asia, 2024</div>
+        <article class="index-row">
+            <div class="index-num">03</div>
+            <div>
+                <div class="pub-venue-line">
+                    <span class="venue-text">3DV 2026</span>
+                    <span class="pub-award">Oral &middot; Best Paper Candidate</span>
+                </div>
+                <h3 class="pub-title">GarmentCrafter: Progressive Novel View Synthesis for Single-View 3D Garment Reconstruction and Editing</h3>
+                <p class="pub-authors"><strong>Yuanhao Wang</strong>, Cheng Zhang, Goncalo Frazao, Jinlong Yang, Alexandru-Eugen Ichim, Thabo Beeler, Fernando De la Torre</p>
                 <div class="pub-links">
-                    <a href="https://humansensinglab.github.io/fabric-diffusion/">Project</a>
-                    <a href="https://arxiv.org/abs/2410.01801">Paper</a>
-                    <a href="https://github.com/humansensinglab/fabric-diffusion">Code</a>
-                    <a href="https://www.youtube.com/watch?v=xYiyjwldtWc">Video</a>
+                    <a href="https://humansensinglab.github.io/garment-crafter/" target="_blank">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                        Project
+                    </a>
+                    <a href="https://arxiv.org/pdf/2503.08678" target="_blank">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+                        Paper
+                    </a>
+                    <a href="https://github.com/humansensinglab/garment-crafter" target="_blank">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                        Code
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=ZfRqU_sf2Ko&t=14s" target="_blank">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                        Video
+                    </a>
+                    <button type="button" class="bib-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>
+                        BibTeX
+                    </button>
                 </div>
+                <div class="bib-box"><button type="button" class="bib-copy">Copy</button><pre>@inproceedings{wang2026garmentcrafter,
+  title     = {GarmentCrafter: Progressive Novel View Synthesis for Single-View 3D Garment Reconstruction and Editing},
+  author    = {Wang, Yuanhao and Zhang, Cheng and Frazao, Goncalo and Yang, Jinlong and Ichim, Alexandru-Eugen and Beeler, Thabo and De la Torre, Fernando},
+  booktitle = {International Conference on 3D Vision (3DV)},
+  year      = {2026}
+}</pre></div>
             </div>
-        </div>
+            <button type="button" class="pub-fig" data-full="assets/img/garment-crafter.png" data-cap="GarmentCrafter: Progressive Novel View Synthesis for Single-View 3D Garment Reconstruction and Editing">
+                <img src="assets/img/garment-crafter-600.webp" alt="GarmentCrafter teaser" loading="lazy" decoding="async" width="2277" height="1224">
+                <span class="fig-zoom" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg></span>
+            </button>
+        </article>
 
-        <div class="publication reveal">
-            <div class="pub-image">
-                <img src="assets/img/tap2023-600.webp" alt="TAP 2023 teaser" loading="lazy" decoding="async" fetchpriority="low" width="1528" height="1122">
-                <span class="pub-badge">TAP</span>
-            </div>
-            <div class="pub-info">
-                <div class="pub-title">On Human-like Biases in Convolutional Neural Networks for the Perception of Slant from Texture</div>
-                <div class="pub-authors"><strong>Yuanhao Wang</strong>, Qian Zhang, Celine Aubuchon, Jovan Kemp, Fulvio Domini, James Tompkin</div>
-                <div class="pub-venue">ACM Transactions on Applied Perception (TAP), 2023. <span class="highlight">(Oral Presentation)</span></div>
+        <article class="index-row">
+            <div class="index-num">04</div>
+            <div>
+                <div class="pub-venue-line">
+                    <span class="venue-text">3DV 2026</span>
+                </div>
+                <h3 class="pub-title">From Blurry to Believable: Enhancing Low-quality Talking Heads with 3D Generative Priors</h3>
+                <p class="pub-authors">Ding-Jiun Huang, <strong>Yuanhao Wang</strong>, Shao-Ji Yuan, Albert Mosella-Montoro, Francisco Vicente Carrasco, Cheng Zhang, Fernando de la Torre</p>
                 <div class="pub-links">
-                    <a href="https://dl.acm.org/doi/full/10.1145/3613451">Paper</a>
-                    <a href="https://github.com/brownvc/Slant-CNN-Biases">Code</a>
-                    <a href="https://shorturl.at/frvKU">Slides</a>
+                    <a href="https://willydjhuang.github.io/superhead/" target="_blank">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                        Project
+                    </a>
+                    <a href="https://willydjhuang.github.io/superhead/resources/superhead_main_website.pdf" target="_blank">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+                        Paper
+                    </a>
+                    <a href="https://willydjhuang.github.io/superhead/" target="_blank">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                        Code
+                    </a>
+                    <button type="button" class="bib-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>
+                        BibTeX
+                    </button>
                 </div>
+                <div class="bib-box"><button type="button" class="bib-copy">Copy</button><pre>@inproceedings{huang2026superhead,
+  title     = {From Blurry to Believable: Enhancing Low-quality Talking Heads with 3D Generative Priors},
+  author    = {Huang, Ding-Jiun and Wang, Yuanhao and Yuan, Shao-Ji and Mosella-Montoro, Albert and Carrasco, Francisco Vicente and Zhang, Cheng and de la Torre, Fernando},
+  booktitle = {International Conference on 3D Vision (3DV)},
+  year      = {2026}
+}</pre></div>
             </div>
-        </div>
+            <button type="button" class="pub-fig" data-full="assets/img/superhead_thumbnail.png" data-cap="From Blurry to Believable: Enhancing Low-quality Talking Heads with 3D Generative Priors">
+                <img src="assets/img/superhead-thumbnail-600.webp" alt="SuperHead teaser" loading="lazy" decoding="async" width="2414" height="1770">
+                <span class="fig-zoom" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg></span>
+            </button>
+        </article>
 
+        <article class="index-row">
+            <div class="index-num">05</div>
+            <div>
+                <div class="pub-venue-line">
+                    <span class="venue-text">ACM SIGGRAPH Asia 2024</span>
+                </div>
+                <h3 class="pub-title">FabricDiffusion: High-Fidelity Texture Transfer for 3D Garments Generation from In-The-Wild Images</h3>
+                <p class="pub-authors">Cheng Zhang*, <strong>Yuanhao Wang*</strong>, Francisco Vicente, Chenglei Wu, Jinlong Yang, Thabo Beeler, Fernando De la Torre</p>
+                <div class="pub-links">
+                    <a href="https://humansensinglab.github.io/fabric-diffusion/" target="_blank">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                        Project
+                    </a>
+                    <a href="https://arxiv.org/abs/2410.01801" target="_blank">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+                        Paper
+                    </a>
+                    <a href="https://github.com/humansensinglab/fabric-diffusion" target="_blank">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                        Code
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=xYiyjwldtWc" target="_blank">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                        Video
+                    </a>
+                    <button type="button" class="bib-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>
+                        BibTeX
+                    </button>
+                </div>
+                <div class="bib-box"><button type="button" class="bib-copy">Copy</button><pre>@inproceedings{zhang2024fabricdiffusion,
+  title     = {FabricDiffusion: High-Fidelity Texture Transfer for 3D Garments Generation from In-The-Wild Images},
+  author    = {Zhang, Cheng and Wang, Yuanhao and Vicente, Francisco and Wu, Chenglei and Yang, Jinlong and Beeler, Thabo and De la Torre, Fernando},
+  booktitle = {ACM SIGGRAPH Asia},
+  year      = {2024}
+}</pre></div>
+            </div>
+            <button type="button" class="pub-fig" data-full="assets/img/fabric-diffusion.png" data-cap="FabricDiffusion: High-Fidelity Texture Transfer for 3D Garments Generation from In-The-Wild Images">
+                <img src="assets/img/fabric-diffusion-600.webp" alt="FabricDiffusion teaser" loading="lazy" decoding="async" width="640" height="365">
+                <span class="fig-zoom" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg></span>
+            </button>
+        </article>
+
+        <article class="index-row">
+            <div class="index-num">06</div>
+            <div>
+                <div class="pub-venue-line">
+                    <span class="venue-text">ACM TAP 2023</span>
+                    <span class="pub-award">Oral Presentation</span>
+                </div>
+                <h3 class="pub-title">On Human-like Biases in Convolutional Neural Networks for the Perception of Slant from Texture</h3>
+                <p class="pub-authors"><strong>Yuanhao Wang</strong>, Qian Zhang, Celine Aubuchon, Jovan Kemp, Fulvio Domini, James Tompkin</p>
+                <div class="pub-links">
+                    <a href="https://dl.acm.org/doi/full/10.1145/3613451" target="_blank">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+                        Paper
+                    </a>
+                    <a href="https://github.com/brownvc/Slant-CNN-Biases" target="_blank">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                        Code
+                    </a>
+                    <a href="https://shorturl.at/frvKU" target="_blank">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                        Slides
+                    </a>
+                    <button type="button" class="bib-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>
+                        BibTeX
+                    </button>
+                </div>
+                <div class="bib-box"><button type="button" class="bib-copy">Copy</button><pre>@article{wang2023slant,
+  title   = {On Human-like Biases in Convolutional Neural Networks for the Perception of Slant from Texture},
+  author  = {Wang, Yuanhao and Zhang, Qian and Aubuchon, Celine and Kemp, Jovan and Domini, Fulvio and Tompkin, James},
+  journal = {ACM Transactions on Applied Perception},
+  year    = {2023}
+}</pre></div>
+            </div>
+            <button type="button" class="pub-fig" data-full="assets/img/tap2023.png" data-cap="On Human-like Biases in Convolutional Neural Networks for the Perception of Slant from Texture">
+                <img src="assets/img/tap2023-600.webp" alt="TAP 2023 teaser" loading="lazy" decoding="async" width="1528" height="1122">
+                <span class="fig-zoom" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg></span>
+            </button>
+        </article>
     </section>
 
-    <footer class="reveal">
-        <p><a href="https://clustrmaps.com/site/1c4tn" target="_blank" style="color: inherit; text-decoration: none;">&copy;</a> 2026 Yuanhao "Harry" Wang. Last updated: December 2026.</p>
-        
+    <footer>
+        <span><a href="https://clustrmaps.com/site/1c4tn" target="_blank">&copy;</a> 2026 Yuanhao &ldquo;Harry&rdquo; Wang &middot; University of Washington</span>
+        <span>Last updated: December 2026</span>
         <div id="clustrmaps-anchor" style="opacity: 0; position: absolute; width: 1px; height: 1px; overflow: hidden; pointer-events: none;"></div>
     </footer>
+</div>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const observerOptions = {
-                root: null,
-                rootMargin: '0px',
-                threshold: 0.15
-            };
+<dialog class="lb" id="lb" aria-label="Enlarged publication figure">
+    <button type="button" class="lb-x" id="lbX" aria-label="Close">&times;</button>
+    <div class="lb-frame">
+        <img id="lbImg" src="" alt="">
+    </div>
+    <div class="lb-cap" id="lbCap"></div>
+</dialog>
 
-            const observer = new IntersectionObserver((entries, observer) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('active');
-                        observer.unobserve(entry.target); 
-                    }
-                });
-            }, observerOptions);
+<script>
+    // News scroll bottom fade cue
+    const newsScroll = document.getElementById('newsScroll');
+    const newsWrap = document.getElementById('newsScrollWrap');
+    const updateFade = () => {
+        const atBottom = newsScroll.scrollHeight - newsScroll.scrollTop - newsScroll.clientHeight < 8;
+        newsWrap.classList.toggle('at-bottom', atBottom);
+    };
+    newsScroll.addEventListener('scroll', updateFade, { passive: true });
+    window.addEventListener('resize', updateFade, { passive: true });
+    updateFade();
 
-            const revealElements = document.querySelectorAll('.reveal');
-            revealElements.forEach(el => observer.observe(el));
+    // BibTeX toggles
+    document.querySelectorAll('.bib-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const box = btn.closest('.index-row').querySelector('.bib-box');
+            const isOpen = box.classList.toggle('open');
+            btn.classList.toggle('active', isOpen);
         });
+    });
 
-        window.addEventListener('load', () => {
-            const loadClustrmaps = () => {
-                if (document.getElementById('clustrmaps')) return;
-                const anchor = document.getElementById('clustrmaps-anchor');
-                if (!anchor) return;
-                const script = document.createElement('script');
-                script.type = 'text/javascript';
-                script.id = 'clustrmaps';
-                script.src = '//clustrmaps.com/map_v2.js?d=79QY96VgReeBdwJ-LAWVYZK4yB1I-JGvR_3rRS6NPcQ&cl=ffffff&w=a';
-                script.async = true;
-                anchor.appendChild(script);
-            };
-
-            if ('requestIdleCallback' in window) {
-                requestIdleCallback(loadClustrmaps, { timeout: 5000 });
-            } else {
-                setTimeout(loadClustrmaps, 2500);
-            }
+    document.querySelectorAll('.bib-copy').forEach(btn => {
+        btn.addEventListener('click', () => {
+            navigator.clipboard.writeText(btn.nextElementSibling.textContent).then(() => {
+                btn.textContent = 'Copied';
+                setTimeout(() => btn.textContent = 'Copy', 1400);
+            });
         });
-    </script>
+    });
 
+    // Lightbox
+    const lb = document.getElementById('lb');
+    const lbImg = document.getElementById('lbImg');
+    const lbCap = document.getElementById('lbCap');
+    document.querySelectorAll('.pub-fig').forEach(fig => {
+        fig.addEventListener('click', () => {
+            lbImg.src = fig.dataset.full;
+            lbImg.alt = fig.dataset.cap;
+            lbCap.textContent = fig.dataset.cap;
+            lb.showModal();
+        });
+    });
+    document.getElementById('lbX').addEventListener('click', () => lb.close());
+    lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+
+    // Deferred ClustrMaps loader
+    window.addEventListener('load', () => {
+        const loadClustrmaps = () => {
+            if (document.getElementById('clustrmaps')) return;
+            const anchor = document.getElementById('clustrmaps-anchor');
+            if (!anchor) return;
+            const script = document.createElement('script');
+            script.type = 'text/javascript';
+            script.id = 'clustrmaps';
+            script.src = '//clustrmaps.com/map_v2.js?d=79QY96VgReeBdwJ-LAWVYZK4yB1I-JGvR_3rRS6NPcQ&cl=ffffff&w=a';
+            script.async = true;
+            anchor.appendChild(script);
+        };
+        if ('requestIdleCallback' in window) {
+            requestIdleCallback(loadClustrmaps, { timeout: 5000 });
+        } else {
+            setTimeout(loadClustrmaps, 2500);
+        }
+    });
+</script>
 </body>
 </html>

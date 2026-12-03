@@ -715,6 +715,37 @@
             .pub-fig { order: -1; }
             .fig-zoom { opacity: 0.9; }
         }
+
+        .print-cover { padding-bottom: 34px; }
+        .exp-band {
+            display: grid;
+            grid-template-columns: 220px minmax(0, 1fr);
+            gap: 32px;
+            align-items: start;
+            padding: 28px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            scroll-margin-top: 24px;
+        }
+        .exp-band-label {
+            font-family: var(--serif);
+            font-size: 1.52rem;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            margin: 0;
+            line-height: 1.2;
+            color: var(--ink);
+        }
+        .exp-band .exp-row {
+            padding: 0;
+            align-items: start;
+        }
+        .exp-band .exp-logo { margin-top: 2px; }
+        .exp-band .exp-title { font-size: 1.18rem; }
+        .exp-band .exp-date { font-size: 0.85rem; color: var(--accent); font-weight: 500; }
+        @media (max-width: 740px) {
+            .exp-band { grid-template-columns: 1fr; gap: 16px; padding: 24px 0; }
+        }
     </style>
 </head>
 <body>
@@ -783,22 +814,18 @@
         </div>
     </section>
 
-    <section id="experience" class="sec-block">
-        <div class="sec-head">
-            <h2>Experience</h2>
-        </div>
-        <div class="exp-list">
-            <div class="exp-row">
-                <div class="exp-logo">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google Logo" referrerpolicy="no-referrer" width="28" height="28">
-                </div>
-                <div class="exp-content">
-                    <div class="exp-title">Google Research</div>
-                    <div class="exp-role">Student Researcher</div>
-                    <div class="exp-sub">Team: Apparel ML &middot; Mentor: Ira Kemelmacher-Shlizerman</div>
-                </div>
-                <div class="exp-date">June 2025 &ndash; Dec. 2026</div>
+    <section id="experience" class="exp-band">
+        <h2 class="exp-band-label">Experience</h2>
+        <div class="exp-row">
+            <div class="exp-logo">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google Logo" referrerpolicy="no-referrer" width="28" height="28">
             </div>
+            <div class="exp-content">
+                <div class="exp-title">Google Research</div>
+                <div class="exp-role">Student Researcher</div>
+                <div class="exp-sub">Team: Apparel ML &middot; Mentor: Ira Kemelmacher-Shlizerman</div>
+            </div>
+            <div class="exp-date">June 2025 &ndash; Dec. 2026</div>
         </div>
     </section>
 
